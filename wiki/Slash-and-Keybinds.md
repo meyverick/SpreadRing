@@ -1,3 +1,11 @@
+---
+okf_version: "0.2"
+type: WikiPage
+title: Slash and Keybinds
+tier: practitioner
+status: stable
+---
+
 Every command works as `/sr` or `/spreadring`. Ring commands work during
 raid combat; only opening the settings window and resetting refuse, with
 one short chat line each.
@@ -16,7 +24,7 @@ one short chat line each.
 
 ## Key bindings
 
-In the game's key bindings, under **Spread Ring**:
+In the game, go to **Keybindings → AddOns → Spread Ring**:
 
 | Binding | What it does |
 | --- | --- |
@@ -33,10 +41,8 @@ Addon Compartment entry, as described in
 
 - In simulation and headless tests the ring stays live and keeps
   following your camera zoom in combat, and every ring command and
-  binding above keeps working there exactly as out of it. The one piece
-  not yet measured in the live client is whether the saved-view snap
-  lands exactly on the saved angle mid-fight; that in-game check is
-  still pending.
+  binding above keeps working there. Those tests do not establish how
+  precisely the live client restores the saved camera angle mid-fight.
 - Entering combat closes the settings window and clears its calibration
   hint. Asking to open it while fighting gets one chat line and nothing
   else changes.

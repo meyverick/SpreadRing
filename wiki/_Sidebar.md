@@ -1,6 +1,14 @@
+---
+okf_version: "0.2"
+type: WikiPage
+title: Navigation Sidebar
+status: stable
+---
+
 ### Overview
 
 * **[Home](Home)**
+* [Source on GitHub](https://github.com/meyverick/SpreadRing)
 
 ### Player
 

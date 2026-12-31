@@ -2,13 +2,13 @@
 	<Binding name="SPREADRING_TOGGLE" header="SPREADRING" category="ADDONS">
 		SpreadRing.Toggle()
 	</Binding>
-	<Binding name="SPREADRING_CYCLE_RADIUS" header="SPREADRING" category="ADDONS">
+	<Binding name="SPREADRING_CYCLE_RADIUS" category="ADDONS">
 		SpreadRing.CycleRadius()
 	</Binding>
-	<Binding name="SPREADRING_CYCLE_PITCH" header="SPREADRING" category="ADDONS">
+	<Binding name="SPREADRING_CYCLE_PITCH" category="ADDONS">
 		SpreadRing.CyclePitch()
 	</Binding>
-	<Binding name="SPREADRING_SNAP_VIEW" header="SPREADRING" category="ADDONS">
+	<Binding name="SPREADRING_SNAP_VIEW" category="ADDONS">
 		SpreadRing.SnapView()
 	</Binding>
 </Bindings>

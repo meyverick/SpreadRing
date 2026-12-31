@@ -6,17 +6,16 @@ tier: practitioner
 generated: { by: "agent:wow-ui-engineer", at: 2026-12-31T00:00:00Z }
 status: draft
 sources:
-  - { id: design-d3, resource: "openspec/changes/add-spread-ring/design.md (D3)" }
-  - { id: design-d5, resource: "openspec/changes/add-spread-ring/design.md (D5)" }
-  - { id: design-d7, resource: "openspec/changes/add-spread-ring/design.md (D7)" }
-  - { id: interface-spec, resource: "openspec/changes/add-spread-ring/specs/spread-ring-interface/spec.md" }
+  - { id: ring, resource: "ring.lua" }
+  - { id: window, resource: "window.lua" }
+  - { id: replays, resource: "sim/scenarios/" }
 ---
 
 # Spread Ring UI Brief
 
 What the ground ring is for, what the settings window must hold, and the
-boundaries both surfaces obey. This brief describes the intended surfaces
-only; the ring overlay and the window themselves are built in later tasks.
+boundaries both surfaces obey. This brief records the design goals for the
+ring and window; the source and simulator scenarios show how they are implemented.
 
 ## Job and moment
 

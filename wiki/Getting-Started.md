@@ -1,6 +1,16 @@
-Spread Ring is a single addon with no dependencies. Install it like any
-other addon, enable it, and the ring shows at the default 10 yards. There
-are no permanent on-screen buttons; the ring takes no clicks.
+---
+okf_version: "0.2"
+type: WikiPage
+title: Getting Started
+tier: beginner
+status: stable
+---
+
+Spread Ring is for World of Warcraft: Forever and needs no other addons.
+
+1. Download `SpreadRing-0.1.0.zip` from the [first release](https://github.com/meyverick/SpreadRing/releases/tag/v0.1.0), or pick the install ZIP from the [latest release](https://github.com/meyverick/SpreadRing/releases/latest). Do not use the automatically generated source archive.
+2. Extract the `SpreadRing` folder into your game's `_forever_/Interface/AddOns` folder. `SpreadRing.toc` should be directly inside `SpreadRing`, not inside a second nested folder.
+3. Start or restart WoW and enable Spread Ring in the AddOns list. The ring starts at 10 yards. It has no permanent on-screen buttons and takes no clicks.
 
 ## Your first ring
 
@@ -63,8 +73,7 @@ D-pad moves through every control (the list scrolls with you), the confirm
 button grabs a slider or dropdown to step it, and the back button closes
 the window. Mouse and keyboard players see no focus ring or hints. In
 simulation and headless tests, ring commands and keybinds keep working
-in combat exactly as out of it; whether the saved-view snap lands on
-exactly the saved angle in the live client is still on the in-game
-check list.
+in combat. That testing does not establish how precisely the live
+client restores a saved camera view.
 
 Next: [Slash and Keybinds](Slash-and-Keybinds).

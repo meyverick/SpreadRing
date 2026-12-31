@@ -6,8 +6,8 @@ tier: advanced
 generated: { by: "agent:wow-addon-engineer", at: 2026-12-31T00:00:00Z }
 status: draft
 sources:
-  - { id: design-d2, resource: "openspec/changes/add-spread-ring/design.md (D2)" }
-  - { id: camera-docs, resource: "wow-ui-source CameraDocumentation.lua / GlobalAPI.lua (forever branch)" }
+  - { id: projector, resource: "projection.lua" }
+  - { id: projection-tests, resource: "tests/test_projection.lua" }
 ---
 
 # Calibration and Limits
@@ -16,9 +16,8 @@ Spread Ring has no separate picture of your character in the world. Instead it
 rebuilds, point by point, where the edge of a ground circle at a chosen radius
 would appear on your screen for the camera you are using right now. This page
 explains that model, the two settings that tune it, and where it stops being
-true. The final step of calibration — checking the numbers below against the
-real game — is still pending a human test; nothing here claims the live client
-has been measured yet.
+true. A fresh-start keybinding check does not measure projection accuracy.
+Treat the default camera calibration as a starting point for your setup.
 
 ## The model in one paragraph
 
@@ -132,9 +131,8 @@ mounting, the mount offset wants a small adjustment.
   combat. It never reads ally positions, ranges or combat statistics, so it
   keeps working exactly when those are locked away.
 
-## Status
+## Verification limits
 
-Draft. The mathematics above is covered by headless tests, including the
-tilted-perspective cases. The live-client questions — the measured default
-FOV scale and wall-collision zoom behaviour — remain open until the human
-in-game check is run and recorded.
+Headless tests cover the projection math, including tilted perspectives.
+They do not measure the matching live FOV scale, camera wall collision, or
+how precisely the real camera returns to its saved angle.
