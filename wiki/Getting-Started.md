@@ -8,7 +8,7 @@ status: stable
 
 Spread Ring is for World of Warcraft: Forever and needs no other addons.
 
-1. Download `SpreadRing-0.1.0.zip` from the [first release](https://github.com/meyverick/SpreadRing/releases/tag/v0.1.0), or pick the install ZIP from the [latest release](https://github.com/meyverick/SpreadRing/releases/latest). Do not use the automatically generated source archive.
+1. Download the install ZIP (`SpreadRing-<version>.zip`) from the [latest release](https://github.com/meyverick/SpreadRing/releases/latest). Do not use the automatically generated source archive.
 2. Extract the `SpreadRing` folder into your game's `_forever_/Interface/AddOns` folder. `SpreadRing.toc` should be directly inside `SpreadRing`, not inside a second nested folder.
 3. Start or restart WoW and enable Spread Ring in the AddOns list. The ring starts at 10 yards. It has no permanent on-screen buttons and takes no clicks.
 
@@ -31,27 +31,27 @@ The window has three sections:
 
 - **Ring & Visibility**: on/off, when the ring shows, radius, the optional
   dashed safety buffer ring and its width, and the cardinal ticks.
-- **Camera Calibration**: pitch, field-of-view scale, your character's
-  standing/mount/shapeshift heights, the saved camera view slot with Save
-  and Snap buttons, and a target-distance hint.
+- **Camera Calibration**: pitch and field-of-view scale for the selected
+  camera view, your character's standing/mount/shapeshift heights, the view
+  selector with Save, Snap and Reset View buttons, and a target-distance hint.
 - **Appearance**: primary and buffer colours, stroke thickness, opacity,
   and Reset Defaults.
 
-Everything you set is remembered. Only the three height numbers are kept
-per character; everything else is shared.
+Everything you set is remembered. Pitch and FOV scale are kept per camera
+view, the three height numbers per character, and everything else is shared.
 
 ## The ten-second calibration
 
 The ring is drawn for the camera angle you tell it you are using, so match
 the two once:
 
-1. Raid at a steep, comfortable camera angle (roughly 65 to 80 degrees
-   down). Near 70 degrees, being out by 10 degrees changes the ring by only
-   about 5 to 7 percent.
-2. Set **Pitch** to that angle.
-3. Save the view with **Save Camera View**, then restore it any time with
-   the Snap View button, `/sr snap`, or its keybind. The snap only ever
-   happens when you ask for it.
+1. Pick a camera view. Each starts with the pitch of the game's stock camera
+   for that view. Changing views with the game's own view keys switches the
+   ring to that view's settings too.
+2. To use your own angle, move the camera where you want it (65 to 80 degrees
+   down is most forgiving), then press **Save Camera View**.
+3. Set **Pitch** to that angle. Restore the view any time with **Snap View**,
+   `/sr snap`, or its keybind.
 4. Out of combat, target another player. The hint in the window reads the
    distance bracket (inside 9.9 yards, 9.9 to 11.1 yards, or beyond). Stand
    at the bracket edge you care about and compare it with the ring; nudge

@@ -18,8 +18,8 @@ one short chat line each.
 | `/sr toggle` | Show or hide the ring. |
 | `/sr show` / `/sr hide` | Show or hide the ring. |
 | `/sr <yards>` | Set the radius. Valid range is 2 to 40 yards; anything else is rejected with the bounds stated. |
-| `/sr pitch <degrees>` | Set the calibrated camera pitch. Valid range is 10 to 89 degrees. |
-| `/sr snap` | Snap the camera to your saved view slot. |
+| `/sr pitch <degrees>` | Set the selected view's camera pitch. Valid range is 10 to 89 degrees. |
+| `/sr snap` | Snap the camera to the selected view. |
 | `/sr reset` | Restore every setting to its default. Out of combat only. |
 
 ## Key bindings
@@ -30,8 +30,8 @@ In the game, go to **Keybindings → AddOns → Spread Ring**:
 | --- | --- |
 | Show or hide the spread ring | Toggles the ring. |
 | Cycle spread radius preset | Next radius preset: 5, 8, 10, 12, 15 yards. |
-| Cycle camera pitch preset | Next pitch preset: 50, 70, 88 degrees. |
-| Snap camera to saved view | Restores your saved camera view. |
+| Cycle camera pitch preset | Next pitch preset for the selected view: 50, 70, 88 degrees. |
+| Snap camera to saved view | Restores the selected camera view. |
 
 There is no settings keybind: open the window with an empty `/sr` or the
 Addon Compartment entry, as described in

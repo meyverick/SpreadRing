@@ -15,12 +15,14 @@ local ns = {}
 _G.SpreadRing = ns
 
 ns.ADDON = "SpreadRing"
-ns.VERSION = "0.1.0"
+ns.VERSION = "0.2.0"
 
 ns.RADIUS_MIN = 2
 ns.RADIUS_MAX = 40
 ns.PITCH_MIN = 10
 ns.PITCH_MAX = 89
+ns.FOV_MIN = 0.5
+ns.FOV_MAX = 2.0
 
 local VISIBILITY_MODES = { always = true, combat = true, raid = true, manual = true }
 
@@ -30,9 +32,7 @@ ns.DEFAULTS = {
 	visibilityMode = "always",
 	radius = 10,
 	radiusPresets = { 5, 8, 10, 12, 15 },
-	pitchDeg = 70,
 	pitchPresets = { 50, 70, 88 },
-	fovScale = 1.0,
 	bufferEnabled = true,
 	bufferYards = 1.5,
 	ticksEnabled = true,
@@ -43,6 +43,17 @@ ns.DEFAULTS = {
 	bufferColorKey = "bronze4",
 	viewSlot = 4,
 	windowPlacement = { point = "CENTER", x = 0, y = 0 },
+}
+
+--- Calibration per camera view slot: the pitch of the game's stock camera for
+--- that view (what ResetView restores), in degrees looking down. View 1 is
+--- first person, where the ring hides itself, so it takes the pitch floor.
+ns.VIEW_DEFAULTS = {
+	{ pitchDeg = 10, fovScale = 1.0 },
+	{ pitchDeg = 10, fovScale = 1.0 },
+	{ pitchDeg = 20, fovScale = 1.0 },
+	{ pitchDeg = 30, fovScale = 1.0 },
+	{ pitchDeg = 10, fovScale = 1.0 },
 }
 
 local CHAR_DEFAULTS = {
@@ -120,6 +131,27 @@ local function stringField(value, fallback)
 	return fallback
 end
 
+--- One calibration record per view slot. 0.1.0 stored a single pitchDeg and
+--- fovScale: they move to the selected slot, so an upgrade changes nothing on
+--- screen.
+local function sanitiseViews(db)
+	local stored = db.views
+	if type(stored) ~= "table" or isSecret(stored) then
+		stored = { [db.viewSlot] = { pitchDeg = db.pitchDeg, fovScale = db.fovScale } }
+	end
+	for slot, defaults in ipairs(ns.VIEW_DEFAULTS) do
+		local view = stored[slot]
+		if type(view) ~= "table" or isSecret(view) then
+			view = {}
+		end
+		view.pitchDeg = clampNumber(view.pitchDeg, ns.PITCH_MIN, ns.PITCH_MAX, defaults.pitchDeg)
+		view.fovScale = clampNumber(view.fovScale, ns.FOV_MIN, ns.FOV_MAX, defaults.fovScale)
+		stored[slot] = view
+	end
+	db.views = stored
+	db.pitchDeg, db.fovScale = nil, nil
+end
+
 --- Fills missing keys from the D1 defaults and sanitises every known field:
 --- wrong types fall back, numbers clamp to their D1 range. Unknown keys the
 --- user (or a later version) stored are kept untouched.
@@ -137,9 +169,7 @@ function ns.SanitiseDB(db)
 		or defaults.visibilityMode
 	db.radius = clampNumber(db.radius, ns.RADIUS_MIN, ns.RADIUS_MAX, defaults.radius)
 	db.radiusPresets = presetList(db.radiusPresets, defaults.radiusPresets, ns.RADIUS_MIN, ns.RADIUS_MAX)
-	db.pitchDeg = clampNumber(db.pitchDeg, ns.PITCH_MIN, ns.PITCH_MAX, defaults.pitchDeg)
 	db.pitchPresets = presetList(db.pitchPresets, defaults.pitchPresets, ns.PITCH_MIN, ns.PITCH_MAX)
-	db.fovScale = clampNumber(db.fovScale, 0.5, 2.0, defaults.fovScale)
 	db.bufferEnabled = boolField(db.bufferEnabled, defaults.bufferEnabled)
 	db.bufferYards = clampNumber(db.bufferYards, 0, 5, defaults.bufferYards)
 	db.ticksEnabled = boolField(db.ticksEnabled, defaults.ticksEnabled)
@@ -149,6 +179,7 @@ function ns.SanitiseDB(db)
 	db.colorKey = stringField(db.colorKey, defaults.colorKey)
 	db.bufferColorKey = stringField(db.bufferColorKey, defaults.bufferColorKey)
 	db.viewSlot = math.floor(clampNumber(db.viewSlot, 1, 5, defaults.viewSlot))
+	sanitiseViews(db)
 	if type(db.windowPlacement) ~= "table" or isSecret(db.windowPlacement) then
 		db.windowPlacement = copyTable(defaults.windowPlacement)
 	end
@@ -325,14 +356,54 @@ function ns.SetRadius(value)
 	return true
 end
 
---- Sets the calibrated pitch in degrees when inside 10..89 (combat-safe).
+--- The selected view's calibration record ({ pitchDeg, fovScale }).
+---@return table?
+function ns.View()
+	return ns.db and ns.db.views[ns.db.viewSlot]
+end
+
+--- Makes `slot` the view whose calibration drives the ring and takes edits.
+--- Does not move the camera.
+---@param slot number|string
+---@return boolean ok
+function ns.SelectView(slot)
+	if not ns.db or isSecret(slot) then
+		return false
+	end
+	local index = tonumber(slot)
+	if not index or not ns.db.views[index] then
+		return false
+	end
+	if ns.db.viewSlot ~= index then
+		ns.db.viewSlot = index
+		ns.Invalidate()
+		if ns.onViewChanged then
+			ns.onViewChanged()
+		end
+	end
+	return true
+end
+
+--- Sets the selected view's FOV scale when inside 0.5..2 (combat-safe).
+---@param value number
+---@return boolean ok
+function ns.SetFovScale(value)
+	if not ns.db or not isNumber(value) or value < ns.FOV_MIN or value > ns.FOV_MAX then
+		return false
+	end
+	ns.View().fovScale = value
+	ns.Invalidate()
+	return true
+end
+
+--- Sets the selected view's pitch in degrees when inside 10..89 (combat-safe).
 ---@param value number
 ---@return boolean ok
 function ns.SetPitch(value)
 	if not ns.db or not isNumber(value) or value < ns.PITCH_MIN or value > ns.PITCH_MAX then
 		return false
 	end
-	ns.db.pitchDeg = value
+	ns.View().pitchDeg = value
 	ns.Invalidate()
 	return true
 end
@@ -357,7 +428,8 @@ end
 --- Advances to the next pitch preset (combat-safe).
 function ns.CyclePitch()
 	if ns.db then
-		ns.db.pitchDeg = cyclePreset(ns.db.pitchPresets, ns.db.pitchDeg)
+		local view = ns.View()
+		view.pitchDeg = cyclePreset(ns.db.pitchPresets, view.pitchDeg)
 		ns.Invalidate()
 	end
 end
@@ -375,6 +447,46 @@ function ns.SnapView()
 	end
 	setView(ns.db.viewSlot)
 	return true
+end
+
+--- Puts the selected view back to stock: the game's camera for that slot (this
+--- replaces a camera saved there) and the matching calibration. Moves the
+--- camera to it, so ring and camera agree. Other slots are untouched.
+---@return boolean ok
+function ns.ResetCurrentView()
+	if not ns.db then
+		return false
+	end
+	local slot = ns.db.viewSlot
+	ns.db.views[slot] = copyTable(ns.VIEW_DEFAULTS[slot])
+	if type(_G.ResetView) == "function" then
+		_G.ResetView(slot)
+		ns.SnapView()
+	end
+	ns.Invalidate()
+	return true
+end
+
+-- Follow the game's own view keys, so the ring uses the calibration of the
+-- view on screen. Next/Previous take no argument; the cameraView CVar holds
+-- the view they landed on.
+if type(_G.hooksecurefunc) == "function" then
+	if type(_G.SetView) == "function" then
+		_G.hooksecurefunc("SetView", function(slot)
+			ns.SelectView(slot)
+		end)
+	end
+	local function followCVar()
+		local cvars = _G.C_CVar
+		if cvars and cvars.GetCVar then
+			ns.SelectView(cvars.GetCVar("cameraView"))
+		end
+	end
+	for _, name in ipairs({ "NextView", "PrevView" }) do
+		if type(_G[name]) == "function" then
+			_G.hooksecurefunc(name, followCVar)
+		end
+	end
 end
 
 --- Restores every setting to its D1 default, character calibration included,

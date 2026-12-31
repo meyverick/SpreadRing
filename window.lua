@@ -351,7 +351,7 @@ local function buildWindow()
 			return string.format("%d deg", math.floor(v + 0.5))
 		end,
 		get = function()
-			return ns.db.pitchDeg
+			return ns.View().pitchDeg
 		end,
 		set = function(v)
 			ns.SetPitch(v)
@@ -371,13 +371,15 @@ local function buildWindow()
 			return string.format("%.2f", v)
 		end,
 		get = function()
-			return ns.db.fovScale
+			return ns.View().fovScale
 		end,
 		set = function(v)
-			setDbField("fovScale", v)
+			ns.SetFovScale(v)
+			commitSettings()
 		end,
 		onPreview = function(v)
-			setDbField("fovScale", v)
+			ns.SetFovScale(v)
+			commitSettings()
 		end,
 	})
 	anchor = addSliderRow(camera, camera.body, anchor, "feetHeight", "Standing height", {
@@ -440,7 +442,8 @@ local function buildWindow()
 			return ns.db.viewSlot
 		end,
 		onSelect = function(key)
-			setDbField("viewSlot", key)
+			ns.SelectView(key)
+			commitSettings()
 		end,
 	})
 	-- Read-only calibration hint: a flat cell, never a button (D5).
@@ -467,8 +470,28 @@ local function buildWindow()
 	camera.snapView = UIStyle.CreateButton(viewActions, "Snap View", 100, function()
 		ns.SnapView()
 	end)
+	local resetViewActions = CreateFrame("Frame", nil, camera.body)
+	resetViewActions:SetHeight(22)
+	resetViewActions:SetPoint("TOPLEFT", viewActions, "BOTTOMLEFT", 0, -6)
+	resetViewActions:SetPoint("TOPRIGHT", viewActions, "BOTTOMRIGHT", 0, -6)
+	camera.resetView = UIStyle.CreateButton(resetViewActions, "Reset View", 100, function()
+		if UIStyle.InCombat() then
+			ns.Print("settings cannot be reset in combat.")
+			return
+		end
+		if ns.ResetCurrentView() then
+			syncControls()
+			commitSettings()
+		end
+	end)
+	UIStyle.BindTooltip(camera.resetView, function(tip)
+		tip:AddLine("Reset View")
+		tip:AddLine("Restores the game's camera for this slot, with its matching pitch and FOV scale.", 1, 1, 1, true)
+		tip:AddLine("Replaces a camera you saved here.", 1, 1, 1, true)
+	end)
 	UIStyle.ActionRow(viewActions, camera.snapView, { camera.saveView })
-	camera:SetBodyHeight(36 * 7 + 6 * 6 + 22 + 6)
+	UIStyle.ActionRow(resetViewActions, camera.resetView, {})
+	camera:SetBodyHeight(36 * 7 + 6 * 6 + 2 * (22 + 6))
 
 	-- Section 3: Appearance --------------------------------------------
 	local appearance = UIStyle.CreateSectionBox(content, "Appearance", { onToggle = onSectionToggle })
@@ -625,6 +648,14 @@ local function toggleWindow()
 end
 
 ns.onOpenSettings = toggleWindow
+
+--- The view changed (dropdown or the game's view keys): show its values.
+ns.onViewChanged = function()
+	if window and window:IsShown() then
+		syncControls()
+		ns.RefreshRing()
+	end
+end
 
 ns.On("PLAYER_REGEN_DISABLED", function()
 	if window then

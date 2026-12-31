@@ -69,6 +69,9 @@ local function install(S)
 		if name == "cameraFov" then
 			return S.cameraFov
 		end
+		if name == "cameraView" then
+			return tostring(S.cameraView)
+		end
 	end
 	_G.GetScreenWidth = function()
 		return S.screenW
@@ -93,12 +96,27 @@ local function install(S)
 	end
 	_G.SetView = function(slot)
 		S.views[#S.views + 1] = slot
+		S.cameraView = tonumber(slot)
 		if S.savedViews[slot] ~= nil then
 			S.zoom = S.savedViews[slot]
 		end
 	end
 	_G.ResetView = function(slot)
 		S.savedViews[slot] = nil
+	end
+	S.cameraView = 2
+	_G.NextView = function()
+		S.cameraView = math.min(S.cameraView + 1, 5)
+	end
+	_G.PrevView = function()
+		S.cameraView = math.max(S.cameraView - 1, 1)
+	end
+	_G.hooksecurefunc = function(name, hook)
+		local original = _G[name]
+		_G[name] = function(...)
+			original(...)
+			hook(...)
+		end
 	end
 
 	-- Target-distance doubles for the calibration hint (window.lua).

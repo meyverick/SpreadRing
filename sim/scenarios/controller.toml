@@ -389,6 +389,12 @@ client = "Host"
 text = "/srprobe focus"
 
 [[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
 action = "snapshot"
 client = "Host"
 name = "controller-appearance"
@@ -396,6 +402,30 @@ frame = "SpreadRingWindow"
 include_outset = true
 zoom = 2
 annotate = false
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
 
 [[steps]]
 action = "pad"

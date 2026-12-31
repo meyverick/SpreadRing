@@ -4,7 +4,7 @@
 
 Spread Ring draws a circle around your feet so you can judge how far to spread during a boss fight. It is built for **World of Warcraft: Forever**. The circle is a flat-ground guide you tune to your camera, not an exact measurement of another player’s distance.
 
-The circle follows your camera as you zoom in and out. A fainter second circle can show a small safety margin beyond the first, and short marks on the four sides make the edges easier to find in the rush of a fight. You choose the size in yards, change it with a command or a key of your choosing, and the ring keeps working while you are fighting.
+The circle follows your camera as you zoom in and out, and each of the five camera views remembers its own angle settings, with one button to put a view back to its starting point. A fainter second circle can show a small safety margin beyond the first, and short marks on the four sides make the edges easier to find in the rush of a fight. You choose the size in yards, change it with a command or a key of your choosing, and the ring keeps working while you are fighting.
 
 Nothing is drawn filled in, so the ground under the ring stays easy to read. The ring shows through normal play, takes no clicks, and has no buttons sitting on your screen. A settings window, opened out of combat, lets you adjust the size, the camera angle the ring is matched to, colours and brightness, with full controller support.
 

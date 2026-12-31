@@ -206,8 +206,9 @@ local function fillSample()
 	sample.enabled = db.enabled
 	sample.visibilityMode = db.visibilityMode
 	sample.radius = db.radius
-	sample.pitchDeg = db.pitchDeg
-	sample.fovScale = db.fovScale
+	local view = db.views[db.viewSlot]
+	sample.pitchDeg = view.pitchDeg
+	sample.fovScale = view.fovScale
 	-- Pivot height itself is derived in recompute(), not here: sampling stays
 	-- getters + raw stance/char inputs, so a stationary tick is compares only.
 	sample.feetHeight = charDB.feetHeight

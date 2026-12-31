@@ -100,7 +100,7 @@ local function settings_persist_across_reload()
 	assert(ns.db.radius == 18, "radius slider commits 10 -> 18 yards")
 	assert(startMoved(primary, 1, startBefore), "radius write moves the primary ring same-frame")
 	sec.camera.pitch.slider.padCycle(-12)
-	assert(ns.db.pitchDeg == 58, "pitch slider commits 70 -> 58 degrees")
+	assert(ns.View().pitchDeg == 18, "pitch slider commits 30 -> 18 degrees")
 	local pitchStart = primary.starts[1]
 	assert(startMoved(primary, 1, startBefore), "pitch write keeps endpoints finite and moved")
 	assert(pitchStart.x == pitchStart.x and pitchStart.y == pitchStart.y, "pitched endpoints stay finite")
@@ -143,7 +143,7 @@ local function settings_persist_across_reload()
 	S.fire("ADDON_LOADED", "SpreadRing")
 	assert(rawequal(ns2.db, dbTable) and rawequal(ns2.charDB, charTable), "reload keeps the same SavedVariables tables")
 	assert(ns2.db.radius == 18 and ns2.db.visibilityMode == "combat", "account settings persist across reload")
-	assert(ns2.db.pitchDeg == 58, "pitch persists across reload")
+	assert(ns2.db.views[4].pitchDeg == 18, "pitch persists on its own view across reload")
 	assert(approx(ns2.db.bufferYards, 2.5), "buffer width persists across reload")
 	assert(approx(ns2.db.thickness, 3) and approx(ns2.db.alpha, 0.5), "thickness and opacity persist across reload")
 	assert(approx(ns2.charDB.feetHeight, 1.6), "per-character height persists across reload")
@@ -152,7 +152,7 @@ local function settings_persist_across_reload()
 	local win2 = openWindow(ns2)
 	local sec2 = win2.sections
 	assert(sec2.ring.radius.slider:GetValue() == 18, "reloaded window shows the saved radius")
-	assert(sec2.camera.pitch.slider:GetValue() == 58, "reloaded window shows the saved pitch")
+	assert(sec2.camera.pitch.slider:GetValue() == 20, "reloaded window shows the selected view's pitch")
 	assert(approx(sec2.ring.bufferWidth.slider:GetValue(), 2.5), "reloaded window shows the saved buffer width")
 	assert(approx(sec2.appearance.thickness.slider:GetValue(), 3), "reloaded window shows the saved thickness")
 	assert(approx(sec2.appearance.opacity.slider:GetValue(), 0.5), "reloaded window shows the saved opacity")
@@ -178,12 +178,41 @@ local function settings_persist_across_reload()
 
 	-- Reset Defaults resyncs controls to the D1 defaults.
 	win2.sections.appearance.resetDefaults:Click("LeftButton")
-	assert(ns2.db.radius == 10 and ns2.db.pitchDeg == 70 and ns2.db.viewSlot == 4, "reset restores defaults")
+	assert(ns2.db.radius == 10 and ns2.View().pitchDeg == 30 and ns2.db.viewSlot == 4, "reset restores defaults")
 	assert(approx(ns2.charDB.feetHeight, 1.2), "reset restores the race-seeded height")
 	assert(win2.sections.ring.radius.slider:GetValue() == 10, "reset resyncs the radius control")
-	assert(win2.sections.camera.pitch.slider:GetValue() == 70, "reset resyncs the pitch control")
+	assert(win2.sections.camera.pitch.slider:GetValue() == 30, "reset resyncs the pitch control")
 	assert(approx(win2.sections.appearance.thickness.slider:GetValue(), 2), "reset resyncs the thickness control")
 	win2:Hide()
+end
+
+local function window_shows_and_resets_the_selected_view()
+	local ns = _G.SpreadRing
+	resetWorld(ns)
+	local win = openWindow(ns)
+	local camera = win.sections.camera
+	camera.pitch.slider.padCycle(20)
+	camera.fovScale.slider.padCycle(5)
+	assert(ns.View().pitchDeg == 50 and approx(ns.View().fovScale, 1.1))
+
+	camera.viewSlot.padCycle(-1)
+	assert(camera.pitch.slider:GetValue() == 20, "dropdown shows view 3's pitch")
+	assert(approx(camera.fovScale.slider:GetValue(), 1), "dropdown shows view 3's FOV scale")
+	assert(ns.db.views[4].pitchDeg == 50, "switching views writes nothing to the old one")
+
+	_G.SetView(4)
+	assert(camera.pitch.slider:GetValue() == 50, "the game's view key refreshes the open window")
+
+	camera.resetView:Click("LeftButton")
+	assert(camera.pitch.slider:GetValue() == 30 and approx(camera.fovScale.slider:GetValue(), 1), "Reset View")
+	assert(ns.db.views[3].pitchDeg == 20 and ns.db.viewSlot == 4, "only the selected view resets")
+
+	S.combat = true
+	ns.View().pitchDeg = 60
+	camera.resetView:Click("LeftButton")
+	assert(ns.View().pitchDeg == 60, "Reset View refuses in combat")
+	S.combat = false
+	win:Hide()
 end
 
 local function calibration_hint_tracks_target_distance()
@@ -321,6 +350,7 @@ local function combat_refuses_settings_open()
 	assert(not win:IsShown(), "compartment toggles settings closed")
 end
 
+window_shows_and_resets_the_selected_view()
 settings_persist_across_reload()
 calibration_hint_tracks_target_distance()
 combat_closes_settings_keeps_ring()

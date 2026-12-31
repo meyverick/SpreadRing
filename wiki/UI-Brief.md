@@ -108,12 +108,11 @@ The three sections, top to bottom:
 1. **Ring & Visibility** — turn the ring on or off; when it shows
    (always, in combat, in raid, manual); the radius in yards; the
    safety-buffer switch and its width; the cardinal-ticks switch.
-2. **Camera Calibration** — the calibrated camera pitch; the field-of-view
-   scale correction; standing height, mount offset, and shapeshift
-   offset fine-tuning; the saved camera view slot (1–5) with Save and
-   Snap buttons; and a read-only hint cell showing the out-of-combat
-   target-distance bracket (inside 9.9 yards, 9.9–11.1 yards, beyond,
-   or no target) as a yardstick for the ten-second calibration check.
+2. **Camera Calibration** — pitch and field-of-view scale of the selected
+   camera view; standing height, mount offset, and shapeshift offset; the view
+   selector (1–5) with Save and Snap buttons, and Reset View on its own row;
+   and a read-only hint cell showing the out-of-combat target-distance bracket
+   (inside 9.9 yards, 9.9–11.1 yards, beyond, or no target) as a yardstick.
    The hint is a flat label, not a button — it takes no input.
 3. **Appearance** — primary colour and buffer colour choices from the
    shared palette, stroke thickness, opacity, and a Reset Defaults

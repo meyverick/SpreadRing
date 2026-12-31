@@ -4,7 +4,7 @@
 ## Title: Spread Ring
 ## Notes: A ground circle around your feet that stays true to your camera zoom, for judging spread distance in raids.
 ## Author: meyverick
-## Version: 0.1.0
+## Version: 0.2.0
 ## IconTexture: Interface\Icons\Spell_Nature_FarSight
 ## AddonCompartmentFunc: SpreadRing_OnCompartmentClick
 ## SavedVariables: SpreadRingDB

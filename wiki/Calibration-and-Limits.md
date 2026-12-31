@@ -45,7 +45,7 @@ they change, so the ring grows as you zoom in and shrinks as you zoom out.
 ## Why a steep camera angle is your friend
 
 You cannot read your true camera tilt from a normal addon, so Spread Ring
-asks you to tell it the angle instead (calibrated pitch, default 70 degrees).
+asks you to tell it the angle instead (calibrated pitch, kept separately for each camera view).
 If your real camera is steeper or shallower than that setting, the ring is
 wrong by an amount that depends on the angle. Near a steep raid angle the
 error grows slowly: around 70 degrees, being out by 10 degrees changes the
@@ -80,14 +80,38 @@ is meant to be.
 
 ## The two calibration numbers
 
-- **Calibrated pitch** (default 70 degrees): the tilt you raid at. Set it
-  wherever your saved view actually sits.
+Each of the five camera views keeps its own pair. Editing either one, in the
+window, with `/sr pitch` or with the pitch preset key, saves it to the
+selected view only.
+
+- **Calibrated pitch**: the camera tilt of that view, in degrees looking down.
 - **FOV scale** (default 1.0): a correction that divides the focal length.
-  Raising it shrinks the ring; lowering it grows the ring. The model assumes
-  the configured field of view behaves exactly as documented above; if live
-  rings consistently measure a touch large or small against a known
-  distance, this slider brings them true — increase it when the ring reads
-  too big, decrease it when the ring reads too small.
+  Raising it shrinks the ring; lowering it grows the ring. If live rings
+  consistently measure a touch large or small against a known distance,
+  increase it when the ring reads too big, decrease it when too small.
+
+Radius, safety buffer and appearance are shared by all views, so switching
+views never changes your spread distance.
+
+## Default values per view
+
+| View | Default pitch | Stock camera |
+| --- | --- | --- |
+| 1 | 10 (lowest setting) | First person; the ring is hidden |
+| 2 | 10 | Close, nearly level |
+| 3 | 20 | Close, slightly raised |
+| 4 | 30 | Far, raised |
+| 5 | 10 | Far, nearly level |
+
+These match the game's stock camera positions as recorded for older clients.
+**They have not been measured on Forever.** These angles are shallow, where
+small errors matter most. For a steeper raid camera, move the camera where
+you want it, press **Save Camera View**, and set that view's pitch to match.
+
+**Reset View** restores the selected view's stock camera and default pitch and
+FOV scale. It replaces a camera you saved in that slot. **Reset Defaults**, at
+the bottom of the window, resets every addon setting but leaves your saved
+camera positions alone.
 
 A quick out-of-combat check once the settings window exists: target another
 player and use the distance hints there (inside 9.9 yards, 9.9 to 11.1 yards,
@@ -135,4 +159,5 @@ mounting, the mount offset wants a small adjustment.
 
 Headless tests cover the projection math, including tilted perspectives.
 They do not measure the matching live FOV scale, camera wall collision, or
-how precisely the real camera returns to its saved angle.
+how precisely the real camera returns to its saved angle. Following the game's
+view keys and **Reset View** have also been tested only outside the live game.
