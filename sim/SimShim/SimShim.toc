@@ -1,0 +1,9 @@
+## Interface: 16001
+## AllowLoadGameType: forever
+## ExcludeLoadGameType: standard, classic
+## Title: SpreadRing SimShim
+## Notes: Simulator only, never shipped. Drives simulator-only WowUiSim controls and prints measured facts; defines no client API stand-ins.
+## Author: meyverick
+## Version: 0.1.0
+
+shim.lua

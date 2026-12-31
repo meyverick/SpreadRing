@@ -1,0 +1,3 @@
+luacov.*
+.sim/
+.DS_Store

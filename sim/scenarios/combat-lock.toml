@@ -1,0 +1,88 @@
+# Combat lock verification (D7 scenario 4): real combat entry hides the
+# settings window while the HUD ring stays live and slash/zoom still work.
+# Verifier: human-vision:.sim/runs/spreadring/combat-lock/combat-after.png (see verification.md)
+format_version = 1
+seed = 42
+start_epoch = 1794918600
+resolution = [1920, 1080]
+
+[lint]
+profile = "strict"
+
+[group]
+kind = "party"
+leader = "Host"
+loot_method = "group"
+
+[[clients]]
+name = "Host"
+class = "WARRIOR"
+kind = "user"
+camera_zoom = 20.0
+addons = ["SimShim", "SpreadRing"]
+
+[[steps]]
+action = "advance"
+seconds = 1.0
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/sr"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "combat-before"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+
+[[steps]]
+action = "combat"
+client = "Host"
+active = true
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "combat-after"
+zoom = 2
+annotate = false
+backdrops = ["black", "white"]
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/sr 8"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe zoom 12"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "combat-ring-live"
+zoom = 2
+annotate = false
+backdrops = ["black"]
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"

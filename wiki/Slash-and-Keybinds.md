@@ -1,0 +1,48 @@
+Every command works as `/sr` or `/spreadring`. Ring commands work during
+raid combat; only opening the settings window and resetting refuse, with
+one short chat line each.
+
+## Slash commands
+
+| Command | What it does |
+| --- | --- |
+| `/sr` (empty) | Open or close the settings window. Out of combat only. |
+| `/sr toggle` | Show or hide the ring. |
+| `/sr show` / `/sr hide` | Show or hide the ring. |
+| `/sr <yards>` | Set the radius. Valid range is 2 to 40 yards; anything else is rejected with the bounds stated. |
+| `/sr pitch <degrees>` | Set the calibrated camera pitch. Valid range is 10 to 89 degrees. |
+| `/sr snap` | Snap the camera to your saved view slot. |
+| `/sr reset` | Restore every setting to its default. Out of combat only. |
+
+## Key bindings
+
+In the game's key bindings, under **Spread Ring**:
+
+| Binding | What it does |
+| --- | --- |
+| Show or hide the spread ring | Toggles the ring. |
+| Cycle spread radius preset | Next radius preset: 5, 8, 10, 12, 15 yards. |
+| Cycle camera pitch preset | Next pitch preset: 50, 70, 88 degrees. |
+| Snap camera to saved view | Restores your saved camera view. |
+
+There is no settings keybind: open the window with an empty `/sr` or the
+Addon Compartment entry, as described in
+[Getting Started](Getting-Started).
+
+## Combat notes
+
+- In simulation and headless tests the ring stays live and keeps
+  following your camera zoom in combat, and every ring command and
+  binding above keeps working there exactly as out of it. The one piece
+  not yet measured in the live client is whether the saved-view snap
+  lands exactly on the saved angle mid-fight; that in-game check is
+  still pending.
+- Entering combat closes the settings window and clears its calibration
+  hint. Asking to open it while fighting gets one chat line and nothing
+  else changes.
+- The snap command only ever fires when you press it; nothing moves your
+  camera on its own, frame by frame or otherwise. Whether the restored
+  angle in the live client is exactly the saved one has not been
+  measured yet.
+
+Next: [Calibration and Limits](Calibration-and-Limits).

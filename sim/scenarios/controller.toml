@@ -1,0 +1,684 @@
+# Controller verification (D7 scenario 3): PadNav spatial traversal with
+# pad steps only (no focus teleports, no handler calls), grab-and-step on
+# dropdown + slider, back-button close. Focus read via /srprobe focus.
+# Verifier: sim-json:probe focus log in .sim/runs/spreadring/controller/events.json (see verification.md)
+format_version = 1
+seed = 42
+start_epoch = 1794918600
+resolution = [1920, 1080]
+
+[lint]
+profile = "strict"
+
+[group]
+kind = "party"
+leader = "Host"
+loot_method = "group"
+
+[[clients]]
+name = "Host"
+class = "WARRIOR"
+kind = "user"
+controller = true
+camera_zoom = 20.0
+addons = ["SimShim", "SpreadRing"]
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/sr"
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "controller-init"
+zoom = 1
+annotate = false
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "controller-init-2x"
+zoom = 2
+annotate = false
+backdrops = ["black", "white"]
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe controls"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDLEFT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD1"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDLEFT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD2"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDLEFT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD1"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "controller-grabbed"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+backdrops = ["black", "white"]
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD2"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDLEFT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "controller-appearance"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe visited"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD1"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDUP"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD2"
+[[steps]]
+action = "advance"
+seconds = 0.2
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe focus"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "controller-closed"
+zoom = 1
+annotate = false

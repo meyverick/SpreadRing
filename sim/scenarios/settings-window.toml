@@ -1,0 +1,275 @@
+# Settings window verification (D7 scenario 2): Heavy Bronze shell over
+# black/grey/white, scrolled sections, minimum resize via the real grip.
+# Verifier: human-vision:.sim/runs/spreadring/settings-window/settings-2560-black.png (see verification.md)
+format_version = 1
+seed = 42
+start_epoch = 1794918600
+resolution = [2560, 1440]
+
+[lint]
+profile = "strict"
+
+[group]
+kind = "party"
+leader = "Host"
+loot_method = "group"
+
+[[clients]]
+name = "Host"
+class = "WARRIOR"
+kind = "user"
+camera_zoom = 20.0
+addons = ["SimShim", "SpreadRing"]
+
+[[steps]]
+action = "advance"
+seconds = 1.0
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/sr"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "settings-2560"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+backdrops = ["black", "grey", "white"]
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "settings-scrolled"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+backdrops = ["black", "grey", "white"]
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = -1
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "settings-appearance"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+backdrops = ["black", "grey", "white"]
+
+[[steps]]
+action = "drag"
+client = "Host"
+path = "SpreadRingWindow.resize"
+dx = -2000.0
+dy = 2000.0
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "settings-minimum"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+backdrops = ["black", "grey", "white"]
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "wheel"
+client = "Host"
+path = "SpreadRingWindow.scroll"
+delta = 1
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "settings-minimum-top"
+frame = "SpreadRingWindow"
+include_outset = true
+zoom = 2
+annotate = false
+backdrops = ["black", "grey", "white"]
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"

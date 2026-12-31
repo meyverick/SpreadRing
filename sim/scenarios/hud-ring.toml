@@ -1,0 +1,245 @@
+# HUD ring verification (D7 scenario 1): primary ring + dashed buffer +
+# cardinal ticks at 20 yd zoom, then live resize to 10 and 30 yd.
+# Verifier: human-vision:.sim/runs/spreadring/hud-ring/ring-20yd.png (see verification.md)
+format_version = 1
+seed = 42
+start_epoch = 1794918600
+resolution = [1920, 1080]
+
+[lint]
+profile = "strict"
+
+[group]
+kind = "party"
+leader = "Host"
+loot_method = "group"
+
+[[clients]]
+name = "Host"
+class = "WARRIOR"
+kind = "user"
+camera_zoom = 20.0
+controller = true
+addons = ["SimShim", "SpreadRing"]
+
+[[steps]]
+action = "advance"
+seconds = 1.0
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "ring-20yd"
+zoom = 2
+annotate = false
+backdrops = ["black", "white"]
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe zoom 10"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "ring-zoom10"
+zoom = 2
+annotate = false
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe zoom 30"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "ring-zoom30"
+zoom = 2
+annotate = false
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe zoom 20"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/sr"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDDOWN"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD1"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PADDRIGHT"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "pad"
+client = "Host"
+button = "PAD2"
+[[steps]]
+action = "advance"
+seconds = 0.2
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/sr"
+
+[[steps]]
+action = "advance"
+seconds = 0.5
+
+[[steps]]
+action = "snapshot"
+client = "Host"
+name = "ring-20yd-calibrated"
+zoom = 2
+annotate = false
+backdrops = ["black", "white"]
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe ring"
+
+[[steps]]
+action = "slash"
+client = "Host"
+text = "/srprobe state"
